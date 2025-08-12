@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Profesional</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="CSS/panel.css">
+    <link rel="stylesheet" href="CSS/dashboard.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Checkbox oculto para controlar el menú -->
+    <input type="checkbox" id="menu-toggle" hidden>
+
+    <!-- Botón de menú -->
+    <label for="menu-toggle" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </label>
+
+    <!-- Menú lateral -->
+    <div class="sidebar">
+        <div class="logo"></div>
+        <ul class="menu">
+            <li>
+                <a href="index.html" class="active" data-tooltip="Dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-tooltip="Perfil">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-tooltip="Estadísticas">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Estadísticas</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-tooltip="Preguntas Frecuentes">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Preguntas Frecuentes</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-tooltip="Configuración">
+                    <i class="fas fa-cogs"></i>
+                    <span>Configuración</span>
+                </a>
+            </li>
+        </ul>
+        <a href="index.html" class="logout-link" data-tooltip="Cerrar Sesión">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Cerrar Sesión</span>
+        </a>
+    </div>
+    
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <h1 class="main-title">Dashboard</h1>
+            <p class="subtitle">Panel de matrices avanzadas</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <div class="stats-cards-grid">
+                <div class="stat-card">
+                    <h2 class="card-title">Ventas totales</h2>
+                    <p class="card-value">$2.450</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h2 class="card-title">Clientes Activos</h2>
+                    <p class="card-value">2,345</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h2 class="card-title">Nuevos Clientes</h2>
+                    <p class="card-value">898</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" style="width: 50%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h2 class="card-title">Retención de Clientes</h2>
+                    <p class="card-value">82%</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" style="width: 82%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-card sales-comparison-card">
+                <h2 class="card-title">Comparación de Ventas</h2>
+                <div class="bar-chart-container">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 85%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 95%;"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>Enero</span>
+                        <span>Febrero</span>
+                        <span>Marzo</span>
+                        <span>Abril</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-card objectives-card">
+                <h2 class="card-title">Progreso de Objetivos</h2>
+                <div class="circle-chart">
+                    <div class="circle-chart-inner">
+                        <p class="progress-percent">75%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-card table-card">
+                <h2 class="card-title">Últimos Clientes</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Locales</th>
+                                <th>Compra</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Juan Pérez</td>
+                                <td>La Espe</td>
+                                <td>$340</td>
+                            </tr>
+                            <tr>
+                                <td>Ana Rodríguez</td>
+                                <td>La Fae</td>
+                                <td>$250</td>
+                            </tr>
+                            <tr>
+                                <td>Carlos Mendoza</td>
+                                <td>Centro Historico</td>
+                                <td>$180</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="data-card donut-chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Resumen de Ventas</h2>
+                    <select class="time-selector">
+                        <option>Este mes</option>
+                        <option>Mes pasado</option>
+                    </select>
+                </div>
+                <div class="donut-chart-card">
+                    <div class="donut-chart-wrapper">
+                        <div class="donut-chart">
+                            <div class="donut-center">
+                                <strong>14K</strong><br>Total
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sales-summary">
+                        <div>Vendido</div>
+                        <div>Producido</div>
+                    </div>
+                </div>
+                <div class="sales-summary">
+                    <p><strong>10K</strong> Vendido</p>
+                    <p><strong>4K</strong> Producido</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

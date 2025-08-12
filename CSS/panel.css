@@ -1,0 +1,162 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f1f5f9;
+    display: flex;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 60px; 
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: width 0.3s ease;
+    overflow: hidden;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+}
+
+.sidebar .logo {
+    height: 40px;
+    background-color: #fd6d0d;
+    margin: 10px 10px 20px;
+    border-radius: 8px;
+}
+
+.sidebar .menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.sidebar .menu li {
+    margin-bottom: 5px;
+}
+
+.sidebar .menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    color: #4b5563;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 0 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar .menu a.active {
+    background-color: #fe7a29;
+    color: #fff;
+    font-weight: 600;
+}
+
+.sidebar .menu a:hover {
+    background-color: #e2e8f0;
+    color: #fd890d;
+}
+
+.sidebar .menu a i {
+    font-size: 20px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.sidebar .menu a span {
+    white-space: nowrap;
+    opacity: 0;
+    display: none;
+}
+
+/* Estilos para el enlace de cerrar sesión */
+.sidebar .logout-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    color: #ef4444; /* Color rojo para el botón de salir */
+    text-decoration: none;
+    margin: 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar .logout-link:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.sidebar .logout-link i {
+    font-size: 20px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.sidebar .logout-link span {
+    white-space: nowrap;
+    opacity: 0;
+    display: none;
+}
+.menu-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+    z-index: 1001;
+    color: #fd800c;
+    font-size: 24px;
+    transition: left 0.3s ease;
+}
+
+#menu-toggle:checked ~ .sidebar {
+    width: 250px;
+}
+
+#menu-toggle:checked ~ .sidebar .menu a span,
+#menu-toggle:checked ~ .sidebar .logout-link span {
+    display: inline-block;
+    opacity: 1;
+    transition: opacity 0.3s ease 0.1s;
+}
+
+#menu-toggle:checked ~ .menu-toggle {
+    left: 250px;
+}
+.main-content {
+    margin-left: 60px; 
+    flex-grow: 1;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+#menu-toggle:checked ~ .main-content {
+    margin-left: 240px; 
+}
+
+.sidebar a[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 15px);
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #333;
+    color: #f1d8c2;
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 999;
+}
+
+#menu-toggle:not(:checked) ~ .sidebar a[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+}

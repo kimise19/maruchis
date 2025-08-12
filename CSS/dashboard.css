@@ -1,0 +1,341 @@
+:root {
+    --bg-color: #f8f3ee;
+    --card-bg-color: #f6eee2;
+    --primary-color: #eb6a38;
+    --secondary-color: #fc6a09;
+    --text-color: #3b3833;
+    --text-light: #151618;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --shadow-card: rgba(0, 0, 0, 0.2);
+    --shadow-light: rgba(234, 60, 60, 0.1);
+    --blue-dot: #e38221;
+    --green-dot: #caa992;
+    --progress-bg: rgba(253, 155, 81, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.dashboard-container {
+    width: 95%;
+    max-width: 1200px;
+    padding: 2rem;
+    background-color: var(--card-bg-color);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--secondary-color);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.card-title {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.stats-cards-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-card {
+    background-color: rgba(228, 194, 194, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--shadow-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px var(--shadow-card);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: var(--progress-bg);
+    border-radius: 3px;
+    margin-top: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c6703b, #f1d2bb);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+.sales-comparison-card {
+    grid-column: span 2;
+    background-color: rgba(226, 204, 142, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.bar-chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 150px;
+    gap: 1rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.bar {
+    flex: 1;
+    background-color: var(--primary-color);
+    transition: height 0.5s ease;
+    border-radius: 5px 5px 0 0;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 0.5rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+.objectives-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(187, 54, 54, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.circle-chart {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary-color) 75%, var(--progress-bg) 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.circle-chart-inner {
+    width: 90px;
+    height: 90px;
+    background-color: var(--card-bg-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-percent {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.table-card {
+    grid-column: 1 / -1;
+    background-color: rgba(223, 173, 173, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.data-table th, .data-table td {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.donut-chart-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(215, 155, 155, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.donut-chart-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 1rem auto;
+}
+
+.donut-chart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(var(--blue-dot) 0% 70%, var(--green-dot) 70% 100%);
+}
+
+.donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background-color: var(--card-bg-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.donut-center strong {
+    font-size: 1.5rem;
+}
+
+.donut-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.legend-dot.blue {
+    background-color: var(--blue-dot);
+}
+
+.legend-dot.green {
+    background-color: var(--green-dot);
+}
+
+.sales-summary {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 1rem;
+    gap: 1rem;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.sales-summary strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.time-selector {
+    padding: 0.5rem;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    outline: none;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 1rem;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .sales-comparison-card,
+    .objectives-card,
+    .table-card,
+    .donut-chart-card {
+        grid-column: 1 / -1;
+    }
+}
